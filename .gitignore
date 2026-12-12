@@ -1,7 +1,8 @@
 .env
 .venv/
+venv/
 data/
+data_backup*/
 source/
-landing/
 lots/
-__pycache__/
+landing/
