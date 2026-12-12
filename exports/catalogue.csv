@@ -1,0 +1,12 @@
+table,couche,version,nb_colonnes,colonnes,nb_lignes,nb_fichiers,description,maj
+bronze/data_jobs,bronze,6,23,"job_id, job_title_short, job_title, job_location, job_via, job_schedule_type, job_work_from_home, search_location, job_posted_date, job_no_degree_mention, job_health_insurance, job_country, salary_rate, salary_year_avg, salary_hour_avg, company_name, job_skills, job_type_skills, recruteur_id, _source_file, _ingested_at, _batch_id, salaire_mensuel_estime",219157,4,"Offres brutes, une partition par lot, colonnes de traçabilité",2026-11-13 10:15
+silver/data_jobs,silver,7,21,"job_id, job_title_short, job_title, job_location, job_via, job_schedule_type, job_work_from_home, search_location, job_posted_date, mois, job_country, salary_rate, salary_year_avg, salary_hour_avg, salaire_mensuel_estime, company_name, job_skills, nb_competences, recruteur_id, _batch_id, _ingested_at",218957,1,"Offres nettoyées et contrôlées (5 règles), colonnes dérivées",2026-11-13 10:17
+silver/dim_titres,silver,0,1,titre,10,1,Dimension de référence : titres de poste valides,2026-11-13 09:46
+gold/gold_offres_mois,gold,4,6,"mois, job_title_short, nb_offres, nb_teletravail, nb_salaires, somme_salaires",38,4,"Offres, télétravail et salaires par mois et par métier",2026-11-13 10:00
+gold/gold_pays_mois,gold,4,5,"mois, job_country, nb_offres, nb_salaires, somme_salaires",467,4,Offres et salaires par mois et par pays,2026-11-13 10:00
+gold/gold_competences_mois,gold,4,3,"mois, competence, nb_offres",807,4,Nombre d'offres par compétence et par mois,2026-11-13 10:00
+gold/gold_entreprises_mois,gold,4,3,"mois, company_name, nb_offres",83010,4,Nombre d'offres par entreprise et par mois,2026-11-13 10:00
+meta/qualite,meta,3,6,"batch_id, regle, nb_lignes, nb_rejets, taux_rejet, date",20,4,Journal de qualité : une ligne par règle et par lot,2026-11-13 10:00
+meta/lignage,meta,27,6,"date, source_table, source_version, cible_table, cible_version, batch_id",28,28,Journal de lignage : quelle version produit quelle version,2026-11-13 10:00
+meta/lots_traites,meta,7,3,"batch_id, couche, traite_le",8,8,Suivi des lots déjà traités (pipeline rejouable),2026-11-13 10:00
+meta/registre_effacements,meta,0,7,"reference, date_execution, tables, versions_avant_suppression, lignes_supprimees, vacuum_execute, empreinte_identifiant",1,1,Registre des effacements RGPD,2026-11-13 10:15
